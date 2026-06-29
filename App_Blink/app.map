@@ -1,0 +1,140 @@
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 startup.o
+ .data          0x0000000000000000        0x0 startup.o
+ .bss           0x0000000000000000        0x0 startup.o
+ .text          0x0000000000000000        0x0 main.o
+ .data          0x0000000000000000        0x0 main.o
+ .bss           0x0000000000000000        0x0 main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000008004000 0x000000000007c000 xr
+RAM              0x0000000020000000 0x0000000000020000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD startup.o
+LOAD main.o
+                0x0000000020020000                _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x0000000008004000       0x40
+                0x0000000008004000                . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x0000000008004000       0x40 startup.o
+                0x0000000008004000                _isr_vector
+                0x0000000008004040                . = ALIGN (0x4)
+
+.text           0x0000000008004040       0xb0
+                0x0000000008004040                . = ALIGN (0x4)
+ *(.text)
+ *(.text*)
+ .text.Default_Handler
+                0x0000000008004040        0x2 startup.o
+                0x0000000008004040                Default_Handler
+ *fill*         0x0000000008004042        0x2 
+ .text.Reset_Handler
+                0x0000000008004044       0x40 startup.o
+                0x0000000008004044                Reset_Handler
+ .text.startup.main
+                0x0000000008004084       0x6c main.o
+                0x0000000008004084                main
+ *(.rodata)
+ *(.rodata*)
+                0x00000000080040f0                . = ALIGN (0x4)
+                0x00000000080040f0                _etext = .
+                0x00000000080040f0                _sidata = LOADADDR (.data)
+
+.glue_7         0x00000000080040f0        0x0
+ .glue_7        0x00000000080040f0        0x0 linker stubs
+
+.glue_7t        0x00000000080040f0        0x0
+ .glue_7t       0x00000000080040f0        0x0 linker stubs
+
+.vfp11_veneer   0x00000000080040f0        0x0
+ .vfp11_veneer  0x00000000080040f0        0x0 linker stubs
+
+.v4_bx          0x00000000080040f0        0x0
+ .v4_bx         0x00000000080040f0        0x0 linker stubs
+
+.iplt           0x00000000080040f0        0x0
+ .iplt          0x00000000080040f0        0x0 startup.o
+
+.rel.dyn        0x00000000080040f0        0x0
+ .rel.iplt      0x00000000080040f0        0x0 startup.o
+
+.data           0x0000000020000000        0x0 load address 0x00000000080040f0
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sdata = .
+ *(.data)
+ *(.data*)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _edata = .
+
+.igot.plt       0x0000000020000000        0x0 load address 0x00000000080040f0
+ .igot.plt      0x0000000020000000        0x0 startup.o
+
+.bss            0x0000000020000000        0x0 load address 0x00000000080040f0
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _sbss = .
+ *(.bss)
+ *(.bss*)
+ *(COMMON)
+                0x0000000020000000                . = ALIGN (0x4)
+                0x0000000020000000                _ebss = .
+
+/DISCARD/
+ *(.ARM.exidx*)
+OUTPUT(app.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x257
+ .debug_info    0x0000000000000000      0x14e startup.o
+ .debug_info    0x000000000000014e      0x109 main.o
+
+.debug_abbrev   0x0000000000000000      0x1b9
+ .debug_abbrev  0x0000000000000000       0xe2 startup.o
+ .debug_abbrev  0x00000000000000e2       0xd7 main.o
+
+.debug_loc      0x0000000000000000       0xeb
+ .debug_loc     0x0000000000000000       0xa5 startup.o
+ .debug_loc     0x00000000000000a5       0x46 main.o
+
+.debug_aranges  0x0000000000000000       0x48
+ .debug_aranges
+                0x0000000000000000       0x28 startup.o
+ .debug_aranges
+                0x0000000000000028       0x20 main.o
+
+.debug_ranges   0x0000000000000000       0x40
+ .debug_ranges  0x0000000000000000       0x18 startup.o
+ .debug_ranges  0x0000000000000018       0x28 main.o
+
+.debug_line     0x0000000000000000      0x1e4
+ .debug_line    0x0000000000000000       0xeb startup.o
+ .debug_line    0x00000000000000eb       0xf9 main.o
+
+.debug_str      0x0000000000000000      0x18d
+ .debug_str     0x0000000000000000      0x180 startup.o
+                                        0x1b4 (size before relaxing)
+ .debug_str     0x0000000000000180        0xd main.o
+                                        0x16f (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 startup.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 main.o
+
+.ARM.attributes
+                0x0000000000000000       0x2e
+ .ARM.attributes
+                0x0000000000000000       0x2e startup.o
+ .ARM.attributes
+                0x000000000000002e       0x2e main.o
+
+.debug_frame    0x0000000000000000       0x58
+ .debug_frame   0x0000000000000000       0x38 startup.o
+ .debug_frame   0x0000000000000038       0x20 main.o
